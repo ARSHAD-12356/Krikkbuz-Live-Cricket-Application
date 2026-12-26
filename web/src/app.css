@@ -1,0 +1,34 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/sofia-sans';
+@import '@fontsource-variable/sofia-sans-extra-condensed';
+
+/* A hand-operated ground scoreboard: painted green board, white number plates, a cherry-red ball. */
+@theme {
+  --font-sans: 'Sofia Sans Variable', system-ui, sans-serif;
+  --font-board: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', sans-serif;
+  --color-board: #17402f;
+  --color-board-deep: #0f2e22;
+  --color-board-line: #3b6452;
+  --color-board-soft: #bdd3c7;
+  --color-plate: #f7f8f3;
+  --color-sight: #e9efec;
+  --color-rule: #c9d5cf;
+  --color-ink: #13231c;
+  --color-ink-soft: #4b5f56;
+  --color-cherry: #a3152b;
+  --color-willow: #f0c75e;
+}
+
+body { background: var(--color-sight); color: var(--color-ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.45; }
+:focus-visible { outline: 3px solid var(--color-willow); outline-offset: 2px; box-shadow: 0 0 0 2px var(--color-ink); }
+button:not(:disabled), select { cursor: pointer; }
+
+.plate { display: inline-grid; place-items: center; background: var(--color-plate); color: var(--color-ink); font-family: var(--font-board); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; border-radius: 3px; box-shadow: inset 0 -2px 0 rgb(19 35 28 / 0.18); }
+.plate-xl { width: 0.62em; height: 1.04em; font-size: clamp(4.25rem, 21vw, 6.5rem); }
+.plate-sm { min-width: 2.1em; height: 1.35em; padding-inline: 0.3em; font-size: 1.375rem; }
+
+/* A plate is swapped only when its number changes. */
+@media (prefers-reduced-motion: no-preference) {
+  .plate-turn { animation: turn 0.32s ease-out; transform-origin: top; }
+  @keyframes turn { from { transform: perspective(400px) rotateX(-85deg); } }
+}

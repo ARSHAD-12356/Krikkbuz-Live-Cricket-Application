@@ -1,0 +1,32 @@
+# Two app instances sharing Postgres and Redis behind nginx, on http://localhost:8080
+# Reads JWT_SECRET, ADMIN_*, FAN_* and LLM_* from .env
+x-app: &app
+  build: .
+  env_file: .env
+  environment:
+    NODE_ENV: production
+    PORT: 4000
+    DATABASE_URL: postgres://krikbuzz:krikbuzz@db:5432/krikbuzz
+    REDIS_URL: redis://redis:6379
+  depends_on:
+    db: { condition: service_healthy }
+    redis: { condition: service_started }
+  restart: unless-stopped
+
+services:
+  app1: *app
+  app2: *app
+  nginx:
+    image: nginx:alpine
+    volumes: ["./deploy/nginx.conf:/etc/nginx/nginx.conf:ro"]
+    ports: ["8080:80"]
+    depends_on: [app1, app2]
+  db:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: krikbuzz, POSTGRES_PASSWORD: krikbuzz, POSTGRES_DB: krikbuzz }
+    volumes: ["pg:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U krikbuzz"], interval: 3s, retries: 20 }
+  redis:
+    image: redis:7-alpine
+volumes:
+  pg:
