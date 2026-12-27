@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { firstInningsOfGame } from '../../shared/scorecard.ts'
 import type { Ball, InningsSummary, MatchSummary, ServerMessage } from '../../shared/types.ts'
-import { api, ApiError } from './api.ts'
+import { api, ApiError, SERVER_URL } from './api.ts'
 
 export type Connection = 'connecting' | 'live' | 'reconnecting' | 'offline'
 interface MatchState { match: MatchSummary; balls: Ball[]; summaries: InningsSummary[] }
@@ -81,7 +81,7 @@ export function useMatch(matchId: string) {
         return retry()
       }
       const since = current.balls.at(-1)?.seq ?? current.match.gameStartSeq
-      const url = new URL('/ws', location.href)
+      const url = new URL('/ws', SERVER_URL || location.href)
       url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:'
       url.search = new URLSearchParams({ matchId, since: String(since) }).toString()
       const ws = (socket = new WebSocket(url))

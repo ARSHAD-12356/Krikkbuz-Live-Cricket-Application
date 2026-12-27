@@ -44,7 +44,9 @@ Set `LLM_PROVIDER` (`gemini`, `groq` or `openrouter`) and `LLM_API_KEY` in `.env
 - **Render**: `render.yaml` creates the service and database.
 - **Two instances locally**: `docker compose up --build`, then http://localhost:8080.
 
-Serverless hosts (Vercel functions, for example) will not work: they cannot hold WebSockets open or run the simulator.
+- **UI on Vercel, server elsewhere**: `vercel.json` builds only the UI. Deploy the server first (Render, for example), then set `VITE_API_URL` in Vercel to its address, such as `https://your-app.onrender.com`, and redeploy.
+
+Vercel cannot run the server part: this app needs a process that stays up to hold WebSockets open and bowl the demo match.
 
 ## API
 

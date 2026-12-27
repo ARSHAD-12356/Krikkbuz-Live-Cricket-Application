@@ -1,5 +1,8 @@
 import type { User } from '../../shared/types.ts'
 
+/** Where the server runs. Empty means the same address as this page; set VITE_API_URL when the UI is hosted apart. */
+export const SERVER_URL = (import.meta.env.VITE_API_URL ?? '').trim().replace(/\/+$/, '')
+
 export class ApiError extends Error {
   status: number
   constructor(status: number, message: string) {
@@ -24,7 +27,7 @@ export function writeSession(s: Session | null) {
 export async function api<T>(path: string, options: { token?: string; body?: unknown } = {}): Promise<T> {
   let res: Response
   try {
-    res = await fetch(`/api${path}`, {
+    res = await fetch(`${SERVER_URL}/api${path}`, {
       method: options.body === undefined ? 'GET' : 'POST',
       headers: {
         ...(options.body !== undefined && { 'Content-Type': 'application/json' }),
