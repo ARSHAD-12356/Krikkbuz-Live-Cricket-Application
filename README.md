@@ -2,6 +2,14 @@
 
 A real-time cricket match centre: live ball-by-ball feed, over predictions with a leaderboard, moderated fan chat, and "Ask the match" answers computed from the match's own data. A demo match (`id: "demo"`) is always live and loops forever.
 
+**Live: https://krikkbuz-live-cricket-application.onrender.com**
+
+![Desktop view: scoreboard, ball-by-ball feed and the predictions panel](docs/screenshots/desktop.jpg)
+
+| Match | Predict | Ask the match |
+| --- | --- | --- |
+| <img src="docs/screenshots/mobile-match.jpg" width="240" alt="Phone view of the live scoreboard and feed"> | <img src="docs/screenshots/mobile-predict.jpg" width="240" alt="Phone view of the over prediction panel"> | <img src="docs/screenshots/mobile-ask.jpg" width="240" alt="Phone view of questions answered from match data"> |
+
 ## Run it
 
 Needs Node 22.18 or newer. No database install is needed: without `DATABASE_URL` the app runs an embedded Postgres in `./data`.
@@ -32,7 +40,7 @@ Created at startup from `.env`. These are the `.env.example` values; set your ow
 | Fan | `fan@krikbuzz.test` | `fan-local-only-1` |
 | Admin | `admin@krikbuzz.test` | `admin-local-only-1` |
 
-Live deployment: not deployed yet. Add the URL and its logins here.
+The live site uses different logins, which are not published here. Anyone can create a fan account there.
 
 ### Turn on the LLM
 
@@ -91,7 +99,8 @@ Choices where the brief left room:
 | Bonus: offline scorecard | Done (last score and app shell) |
 | Bonus: voice questions | Done where the browser supports speech recognition |
 | Bonus: push notifications | Not built |
-| Docker and Render files | Written, not run |
+| Docker image | Running on Render |
+| `docker-compose.yml` and `render.yaml` | Written, not run |
 
 ## AI usage log
 
